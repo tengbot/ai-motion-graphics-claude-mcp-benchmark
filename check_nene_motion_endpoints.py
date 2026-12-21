@@ -18,19 +18,22 @@ import urllib.error
 import urllib.request
 
 PAGES = [
-    ("Motion Studio Home", "https://nene.video/"),
-    ("Claude Motion Generator", "https://nene.video/claude-motion"),
-    ("Remotion + Claude Online Alternative", "https://nene.video/remotion-claude-alternative"),
-    ("UI Animation Generator", "https://nene.video/ui-animation-generator"),
-    ("Can Claude Make Videos (MCP Guide)", "https://nene.video/can-claude-make-videos"),
-    ("Pricing", "https://nene.video/pricing"),
-    ("Remote MCP Endpoint (JSON)", "https://mcp.nene.video/mcp"),
+    ("Motion Studio Home", "https://nene.video/", True),
+    ("Claude Motion Generator", "https://nene.video/claude-motion", True),
+    ("Remotion + Claude Online Alternative", "https://nene.video/remotion-claude-alternative", True),
+    ("UI Animation Generator", "https://nene.video/ui-animation-generator", True),
+    ("Can Claude Make Videos (MCP Guide)", "https://nene.video/can-claude-make-videos", True),
+    ("Pricing", "https://nene.video/pricing", True),
+    ("Agent Instructions (agents.md)", "https://nene.video/agents.md", False),
+    ("Agent Skill Spec (skill.md)", "https://nene.video/skill.md", False),
+    ("LLMs Full Reference (llms-full.txt)", "https://nene.video/llms-full.txt", False),
+    ("Remote MCP Endpoint (JSON)", "https://mcp.nene.video/mcp", True),
 ]
 
 UA = "ai-motion-graphics-claude-mcp-benchmark/1.0 (read-only health probe)"
 
 
-def probe_url(label: str, url: str, timeout: int = 12) -> dict:
+def probe_url(label: str, url: str, require_indexable: bool = True, timeout: int = 12) -> dict:
     ctx = ssl.create_default_context()
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     t0 = time.perf_counter()
@@ -51,6 +54,18 @@ def probe_url(label: str, url: str, timeout: int = 12) -> dict:
                     "title": f"{data.get('server', 'mcp')} v{data.get('version', '')} ({len(data.get('tools', []))} tools)",
                     "ok": resp.status == 200 and not ("noindex" in x_robots.lower()),
                 }
+            if "text/markdown" in ctype.lower() or "text/plain" in ctype.lower():
+                first_line = next((ln.strip() for ln in raw.splitlines() if ln.strip()), "")
+                noindex = "noindex" in x_robots.lower()
+                return {
+                    "label": label,
+                    "url": url,
+                    "status": resp.status,
+                    "latency_ms": elapsed_ms,
+                    "noindex": noindex,
+                    "title": f"{first_line[:60]} ({len(raw)} bytes)",
+                    "ok": resp.status == 200 and (not require_indexable or not noindex),
+                }
             meta_robots = re.findall(
                 r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']*)["\']',
                 raw,
@@ -66,7 +81,7 @@ def probe_url(label: str, url: str, timeout: int = 12) -> dict:
                 "latency_ms": elapsed_ms,
                 "noindex": noindex,
                 "title": title,
-                "ok": (resp.status == 200) and (not noindex),
+                "ok": (resp.status == 200) and (not require_indexable or not noindex),
             }
     except urllib.error.HTTPError as e:
         return {"label": label, "url": url, "status": e.code, "ok": False, "error": str(e)}
@@ -79,7 +94,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="Emit JSON output")
     args = ap.parse_args()
 
-    results = [probe_url(label, url) for label, url in PAGES]
+    results = [probe_url(label, url, req_idx) for label, url, req_idx in PAGES]
     if args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     else:
