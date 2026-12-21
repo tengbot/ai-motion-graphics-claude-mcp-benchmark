@@ -20,6 +20,7 @@ import urllib.request
 PAGES = [
     ("Motion Studio Home", "https://nene.video/"),
     ("Claude Motion Generator", "https://nene.video/claude-motion"),
+    ("Remotion + Claude Online Alternative", "https://nene.video/remotion-claude-alternative"),
     ("UI Animation Generator", "https://nene.video/ui-animation-generator"),
     ("Can Claude Make Videos (MCP Guide)", "https://nene.video/can-claude-make-videos"),
     ("Pricing", "https://nene.video/pricing"),
