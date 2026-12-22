@@ -8,7 +8,7 @@ Structured engineering benchmark, one-click Remote MCP configs (Claude Desktop, 
 
 | Workflow | Anchor Link | What It Does |
 | --- | --- | --- |
-| **Claude Motion (Flagship)** | [Claude Motion — 60fps Code Motion Graphics Maker, No Login, No Sub](https://nene.video/claude-motion) | Run **Claude Opus 5.6** deterministic Canvas 2D motion code directly in browser with **4K / 1080p 60fps MP4**, **VP9 Alpha WebM**, and **Remix Free (`0 cr`)** — no Team plan, no Playwright, and no FFmpeg install. |
+| **Claude Motion (Flagship)** | [Claude Motion — 60fps Code Motion Graphics Maker, No Login, No Sub](https://nene.video/claude-motion) | Run **Claude Opus + Gemini 4 Neon** deterministic Canvas 2D motion code directly in browser with **4K / 1080p 60fps MP4**, **VP9 Alpha WebM**, and **Remix Free (`0 cr`)** — no Team plan, no Playwright, and no FFmpeg install. |
 | **Remotion Alternative** | [Remotion + Claude online browser alternative](https://nene.video/remotion-claude-alternative) | Skip Node repos, React dependency churn, and local Chromium rendering; edit copy/colors at `0 cr` and export `4K / 1080p 60fps MP4`. |
 | **UI Walkthrough Studio** | [UI animation generator for app screenshots](https://nene.video/ui-animation-generator) | Attach up to 4 local PNG/JPG/WebP screenshots (never uploaded) for crisp zooms, highlights, and callouts across `16:9`, `9:16`, `4:5`, and `1:1`. |
 | **Remote MCP Setup Guide** | [Can Claude make videos? Remote MCP setup guide](https://nene.video/can-claude-make-videos) | Zero-API-key Streamable HTTP MCP connection guide, copy-ready JSON configs, and 30-second test prompt. |
